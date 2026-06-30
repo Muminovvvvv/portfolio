@@ -167,18 +167,42 @@ document.querySelectorAll('.card-3d').forEach(card => {
 })();
 
 /* ========== SKILL BAR ANIMATION ON FLIP ========== */
-document.querySelectorAll('.skill-flip-card').forEach(card => {
-    card.addEventListener('mouseenter', () => {
+(function () {
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+    if (isTouch) {
+        const hint = document.querySelector('.section-hint');
+        if (hint) hint.textContent = 'Tap cards to see details';
+    }
+
+    function showBars(card) {
         card.querySelectorAll('.skill-bar-fill').forEach(bar => {
             bar.style.width = bar.dataset.width + '%';
         });
-    });
-    card.addEventListener('mouseleave', () => {
+    }
+    function hideBars(card) {
         card.querySelectorAll('.skill-bar-fill').forEach(bar => {
             bar.style.width = '0%';
         });
+    }
+
+    document.querySelectorAll('.skill-flip-card').forEach(card => {
+        if (isTouch) {
+            card.addEventListener('click', () => {
+                const opening = !card.classList.contains('active');
+                card.classList.toggle('active');
+                if (opening) {
+                    setTimeout(() => showBars(card), 320);
+                } else {
+                    hideBars(card);
+                }
+            });
+        } else {
+            card.addEventListener('mouseenter', () => showBars(card));
+            card.addEventListener('mouseleave', () => hideBars(card));
+        }
     });
-});
+})();
 
 /* ========== MOBILE NAV TOGGLE ========== */
 document.querySelector('.nav-toggle').addEventListener('click', () => {

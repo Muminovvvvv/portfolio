@@ -790,7 +790,8 @@ body {
     transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.skill-flip-card:hover .skill-flip-inner { transform: rotateY(180deg); }
+.skill-flip-card:hover .skill-flip-inner,
+.skill-flip-card.active .skill-flip-inner { transform: rotateY(180deg); }
 
 .skill-flip-front,
 .skill-flip-back {
@@ -813,7 +814,8 @@ body {
     backdrop-filter: blur(12px);
     box-shadow: var(--shadow);
 }
-.skill-flip-card:hover .skill-flip-front { border-color: rgba(255,255,255,0.20); }
+.skill-flip-card:hover .skill-flip-front,
+.skill-flip-card.active .skill-flip-front { border-color: rgba(255,255,255,0.20); }
 
 .skill-flip-back {
     background: linear-gradient(135deg, rgba(28,28,28,0.9), rgba(40,40,40,0.7));
