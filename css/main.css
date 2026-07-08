@@ -392,8 +392,9 @@ body {
     border-radius: 50%;
     display: block;
     object-fit: cover;
+    object-position: center top;
     border: 3px solid #0a0a0a;
-    filter: grayscale(15%);
+    filter: grayscale(15%) brightness(1.08);
 }
 
 /* Shimmer hero name */
@@ -1065,7 +1066,8 @@ body { background: #020204; }
 
 #profile-photo {
     width: 124px; height: 124px;
-    filter: grayscale(5%) contrast(1.06);
+    filter: grayscale(5%) contrast(1.06) brightness(1.10);
+    object-position: center top;
     border-color: #020204;
 }
 
