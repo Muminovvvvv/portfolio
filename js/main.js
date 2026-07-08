@@ -90,7 +90,7 @@
 /* ========== TYPEWRITER ========== */
 (function () {
     const el = document.getElementById('typewriter');
-    const roles = ['Web Developer', 'Node.js Engineer', 'React Specialist', 'Full-Stack Builder'];
+    const roles = ['Web Development', 'Full-Stack Solutions', 'Software Studio', 'Digital Products'];
     let ri = 0, ci = 0, deleting = false;
 
     function tick() {
@@ -137,31 +137,14 @@ document.querySelectorAll('.card-3d').forEach(card => {
     });
 });
 
-/* ========== SCROLL REVEAL + GPA COUNTER ========== */
+/* ========== SCROLL REVEAL ========== */
 (function () {
-    let gpaAnimated = false;
-
     const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
             entry.target.classList.add('visible');
-
-            const gpa = entry.target.querySelector('#gpa-counter');
-            if (gpa && !gpaAnimated) {
-                gpaAnimated = true;
-                const target = parseFloat(gpa.dataset.target);
-                const dur = 1200;
-                const start = performance.now();
-                function step(now) {
-                    const t = Math.min((now - start) / dur, 1);
-                    const ease = 1 - Math.pow(1 - t, 3);
-                    gpa.textContent = (ease * target).toFixed(2);
-                    if (t < 1) requestAnimationFrame(step);
-                }
-                requestAnimationFrame(step);
-            }
         });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.10 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 })();
